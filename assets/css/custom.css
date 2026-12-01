@@ -4864,6 +4864,13 @@ a.bumm-mail:focus-visible { color: var(--bumm-accent); text-decoration: underlin
 a.bumm-group-card { text-decoration: none; color: inherit; cursor: pointer; }
 a.bumm-group-card:hover { border-color: var(--g-hot); }
 a.bumm-group-card:focus-visible { outline: 3px solid var(--g-hot); outline-offset: 3px; }
+.bumm-group-visit { display: inline-flex; align-items: center; gap: .4em; margin-top: .7em; font-size: .9em; font-weight: 700; letter-spacing: .02em; color: var(--g-hot); }
+.bumm-group-visit > span:first-child { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s ease; padding-bottom: 1px; }
+.bumm-group-visit-arrow { display: inline-block; transition: transform .25s ease; }
+a.bumm-group-card:hover .bumm-group-visit > span:first-child,
+a.bumm-group-card:focus-visible .bumm-group-visit > span:first-child { background-size: 100% 1px; }
+a.bumm-group-card:hover .bumm-group-visit-arrow,
+a.bumm-group-card:focus-visible .bumm-group-visit-arrow { transform: translateX(5px); }
 .bumm-group-card--tang { left: 3%;  top: 58.3%; }
 .bumm-group-card--bekA { right: 3%; top: 35.9%; }
 .bumm-group-card--bekB { right: 3%; top: 75%; }

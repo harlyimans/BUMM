@@ -185,6 +185,7 @@ $(function () {
       group_heading_1: 'OUR',
       group_heading_2: 'GROUP',
       group_tagline: 'One Vision, Connected Strengths.',
+      group_visit: 'Visit website',
       about_us_heading: 'ABOUT US',
       about_us_p1: 'PT Bina Usaha Mandiri Mizusawa (BUMM), is a trusted iron casting manufacturer based in Jatiuwung, Tangerang, Indonesia.',
       about_us_p2: 'Committed to prioritizing customer satisfaction by optimizing production processes, protecting the environment, and maintaining high standards of occupational health and safety.',
