@@ -4860,6 +4860,10 @@ a.bumm-mail:focus-visible { color: var(--bumm-accent); text-decoration: underlin
   transition: box-shadow .25s ease, translate .25s ease;
 }
 .bumm-group-card:hover { box-shadow: 0 14px 30px rgba(107,30,23,.22); translate: 0 -4px; }
+/* Kartu yang berupa tautan (Bakrie Autoparts, Braja Mukti Cakra) */
+a.bumm-group-card { text-decoration: none; color: inherit; cursor: pointer; }
+a.bumm-group-card:hover { border-color: var(--g-hot); }
+a.bumm-group-card:focus-visible { outline: 3px solid var(--g-hot); outline-offset: 3px; }
 .bumm-group-card--tang { left: 3%;  top: 58.3%; }
 .bumm-group-card--bekA { right: 3%; top: 35.9%; }
 .bumm-group-card--bekB { right: 3%; top: 75%; }
