@@ -129,6 +129,104 @@
     </div>
   </header>
 
+  <!-- ============ PRODUCT SEGMENTS (INDUSTRIES SERVED) ============ -->
+  <!-- TODO(client): card photos below are placeholders (reusing existing
+       foundry/capability shots) — swap in real segment photos (truck,
+       tractor, excavator, valve/pipe, train) once available; each <img>
+       already falls back to a plain tinted panel via onerror if the file
+       is missing, so the layout won't break in the meantime. -->
+  <section class="bumm-segments">
+    <div class="container">
+      <div class="bumm-segment-grid">
+        <a href="../product/automotive.html" class="bumm-segment-card tint-automotive">
+          <div class="bumm-segment-card-photo">
+            <img src="../assets/img/segment-automotive.webp" width="900" height="637" alt="" loading="lazy"
+                 onerror="this.parentNode.classList.add('is-placeholder');this.remove();">
+            <span class="bumm-segment-card-icon" aria-hidden="true"><i class="bi bi-truck-front-fill"></i></span>
+            <h2 class="bumm-segment-card-title" data-i18n="segment_automotive_title">Automotive</h2>
+          </div>
+          <div class="bumm-segment-card-parts">
+            <img src="../assets/img/part-automotive-1.webp" width="400" height="400" alt="Automotive iron cast component" loading="lazy">
+            <img src="../assets/img/part-automotive-2.webp" width="400" height="400" alt="" loading="lazy">
+            <img src="../assets/img/part-automotive-3.webp" width="400" height="400" alt="" loading="lazy">
+          </div>
+          <div class="bumm-segment-card-footer">
+            <span class="bumm-segment-card-link" data-i18n="segment_learn_more">Learn More</span>
+            <span class="bumm-segment-card-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="../product/agriculture.html" id="agriculture" class="bumm-segment-card tint-agriculture">
+          <div class="bumm-segment-card-photo">
+            <img src="../assets/img/segment-agriculture.webp" width="900" height="900" alt="" loading="lazy"
+                 onerror="this.parentNode.classList.add('is-placeholder');this.remove();">
+            <span class="bumm-segment-card-icon" aria-hidden="true"><i class="bi bi-tree-fill"></i></span>
+            <h2 class="bumm-segment-card-title" data-i18n="segment_agriculture_title">Agriculture</h2>
+          </div>
+          <div class="bumm-segment-card-parts">
+            <img src="../assets/img/part-agriculture-1.webp" width="400" height="400" alt="Agriculture iron cast component" loading="lazy">
+            <img src="../assets/img/part-agriculture-2.webp" width="400" height="400" alt="" loading="lazy">
+            <img src="../assets/img/part-agriculture-3.webp" width="400" height="400" alt="" loading="lazy">
+          </div>
+          <div class="bumm-segment-card-footer">
+            <span class="bumm-segment-card-link" data-i18n="segment_learn_more">Learn More</span>
+            <span class="bumm-segment-card-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="../product/heavy-duty.html" class="bumm-segment-card tint-heavy-duty">
+          <div class="bumm-segment-card-photo">
+            <img src="../assets/img/segment-heavy-duty.webp" width="900" height="541" alt="" loading="lazy"
+                 onerror="this.parentNode.classList.add('is-placeholder');this.remove();">
+            <span class="bumm-segment-card-icon" aria-hidden="true"><i class="bi bi-truck-flatbed"></i></span>
+            <h2 class="bumm-segment-card-title" data-i18n="segment_heavy_duty_title">Heavy Duty</h2>
+          </div>
+          <div class="bumm-segment-card-parts">
+            <img src="../assets/img/part-heavy-duty-1.webp" width="400" height="400" alt="Heavy duty iron cast component" loading="lazy">
+            <img src="../assets/img/part-heavy-duty-2.webp" width="400" height="400" alt="" loading="lazy">
+            <img src="../assets/img/part-heavy-duty-3.webp" width="400" height="400" alt="" loading="lazy">
+          </div>
+          <div class="bumm-segment-card-footer">
+            <span class="bumm-segment-card-link" data-i18n="segment_learn_more">Learn More</span>
+            <span class="bumm-segment-card-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="../product/general-casting.html" id="general-casting" class="bumm-segment-card tint-general-casting">
+          <div class="bumm-segment-card-photo">
+            <img src="../assets/img/segment-general-casting.webp" width="605" height="900" alt="" loading="lazy"
+                 onerror="this.parentNode.classList.add('is-placeholder');this.remove();">
+            <span class="bumm-segment-card-icon" aria-hidden="true"><i class="bi bi-droplet-fill"></i></span>
+            <h2 class="bumm-segment-card-title" data-i18n="segment_general_casting_title">General Casting</h2>
+          </div>
+          <div class="bumm-segment-card-parts">
+            <img src="../assets/img/part-general-casting-1.webp" width="400" height="400" alt="General casting iron cast component" loading="lazy">
+            <img src="../assets/img/part-general-casting-2.webp" width="400" height="400" alt="" loading="lazy">
+            <img src="../assets/img/part-general-casting-3.webp" width="400" height="400" alt="" loading="lazy">
+          </div>
+          <div class="bumm-segment-card-footer">
+            <span class="bumm-segment-card-link" data-i18n="segment_learn_more">Learn More</span>
+            <span class="bumm-segment-card-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="../product/train.html" id="train" class="bumm-segment-card tint-train">
+          <div class="bumm-segment-card-photo">
+            <img src="../assets/img/segment-train.webp" width="900" height="600" alt="" loading="lazy"
+                 onerror="this.parentNode.classList.add('is-placeholder');this.remove();">
+            <span class="bumm-segment-card-icon" aria-hidden="true"><i class="bi bi-train-front-fill"></i></span>
+            <h2 class="bumm-segment-card-title" data-i18n="segment_train_title">Train Component</h2>
+          </div>
+          <div class="bumm-segment-card-parts">
+            <img src="../assets/img/part-train-1.webp" width="400" height="400" alt="Train iron cast component" loading="lazy">
+            <img src="../assets/img/part-train-2.webp" width="400" height="400" alt="" loading="lazy">
+            <img src="../assets/img/part-train-3.webp" width="400" height="400" alt="" loading="lazy">
+          </div>
+          <div class="bumm-segment-card-footer">
+            <span class="bumm-segment-card-link" data-i18n="segment_learn_more">Learn More</span>
+            <span class="bumm-segment-card-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ PRODUCT CATALOG ============ -->
   <!-- Cards are rendered by assets/js/catalog.js from assets/js/catalog-data.js
        (segment, customer, part name, part image). -->
