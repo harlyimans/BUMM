@@ -3452,7 +3452,7 @@ h1, h2, h3, h4, h5, h6,
 .bumm-cat-card {
   display: flex;
   flex-direction: column;
-  background-color: var(--bumm-bg-alt);
+  background-color: var(--bumm-bg);
   border: 1px solid var(--bumm-line);
   border-radius: var(--bumm-radius-md);
   overflow: hidden;
@@ -3922,8 +3922,7 @@ h1, h2, h3, h4, h5, h6,
 .bumm-cert-card { background-color: var(--bumm-bg-alt); }
 .bumm-cert-card:hover { background-color: var(--bumm-bg-alt); }
 
-/* Halaman Product: Segments (putih) > Catalog (tint) > Capability (putih) */
-.bumm-catalog:not(.bumm-catalog--segment) { background-color: var(--bumm-bg-alt); }
+/* Halaman Product: Catalog memakai background putih (var(--bumm-bg)) */
 
 /* Section terakhir sebelum footer jangan sewarna footer (tint-tint) */
 main > .bumm-about:last-child,
