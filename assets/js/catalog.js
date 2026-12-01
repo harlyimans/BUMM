@@ -1,6 +1,6 @@
 /* Product catalog — renders cards from window.BUMM_CATALOG (catalog-data.js)
-   and filters them by segment, customer and a free-text search
-   (part name / material number).
+   and filters them by segment, product (part name) and a free-text
+   search on the part name. Material numbers are intentionally not shown.
    - product/index.html: all segments, with segment chips.
    - product/<segment>.html: #catalog has data-segment="<key>", so the list is
      locked to that segment and the chips are not used. */
@@ -13,15 +13,15 @@
   var locked = root.getAttribute('data-segment') || '';
   var els = {
     chips: root.querySelector('[data-cat-chips]'),
-    customer: root.querySelector('[data-cat-customer]'),
+    product: root.querySelector('[data-cat-product]'),
     search: root.querySelector('[data-cat-search]'),
     reset: root.querySelector('[data-cat-reset]'),
     grid: root.querySelector('[data-cat-grid]'),
     count: root.querySelector('[data-cat-count]'),
     empty: root.querySelector('[data-cat-empty]')
   };
-  var base = { segment: locked || 'all', customer: 'all', q: '' };
-  var state = { segment: base.segment, customer: 'all', q: '' };
+  var base = { segment: locked || 'all', product: 'all', q: '' };
+  var state = { segment: base.segment, product: 'all', q: '' };
 
   // Awalnya hanya tampil ROWS baris; sisanya lewat tombol "Show all".
   var ROWS = 2;
@@ -73,12 +73,18 @@
     }).join('');
   }
 
-  function buildCustomers() {
+  // Daftar produk (nama part) mengikuti segmen yang sedang dipilih.
+  function buildProducts() {
     var seen = {};
-    scope.forEach(function (p) { seen[p.customer] = true; });
-    var names = Object.keys(seen).sort();
-    els.customer.innerHTML = '<option value="all">All customers</option>' +
+    data.parts.forEach(function (p) {
+      if (state.segment !== 'all' && p.segment !== state.segment) return;
+      seen[p.partName] = true;
+    });
+    var names = Object.keys(seen).sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); });
+    if (state.product !== 'all' && !seen[state.product]) state.product = 'all';
+    els.product.innerHTML = '<option value="all">All products</option>' +
       names.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
+    els.product.value = state.product;
   }
 
   function card(p) {
@@ -92,7 +98,6 @@
         '<h3 class="bumm-cat-name">' + esc(p.partName) + '</h3>' +
         '<dl class="bumm-cat-meta">' +
           '<div><dt>Customer</dt><dd>' + esc(p.customer) + '</dd></div>' +
-          '<div><dt>Material</dt><dd class="bumm-cat-mat">' + esc(p.materialNo) + '</dd></div>' +
         '</dl>' +
       '</div></article>';
   }
@@ -115,13 +120,13 @@
     var q = state.q.trim().toLowerCase();
     current = data.parts.filter(function (p) {
       if (state.segment !== 'all' && p.segment !== state.segment) return false;
-      if (state.customer !== 'all' && p.customer !== state.customer) return false;
-      if (q && (p.partName + ' ' + p.materialNo).toLowerCase().indexOf(q) === -1) return false;
+      if (state.product !== 'all' && p.partName !== state.product) return false;
+      if (q && p.partName.toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
     expanded = false; // filter berubah -> kembali ke tampilan ringkas
     paint();
-    els.reset.hidden = !(state.segment !== base.segment || state.customer !== 'all' || q !== '');
+    els.reset.hidden = !(state.segment !== base.segment || state.product !== 'all' || q !== '');
   }
 
   moreBtn.addEventListener('click', function () {
@@ -142,20 +147,21 @@
       if (!b) return;
       state.segment = b.getAttribute('data-seg');
       setChips(state.segment);
+      buildProducts();
       render();
     });
   }
-  els.customer.addEventListener('change', function () { state.customer = this.value; render(); });
+  els.product.addEventListener('change', function () { state.product = this.value; render(); });
   els.search.addEventListener('input', function () { state.q = this.value; render(); });
   els.reset.addEventListener('click', function () {
-    state = { segment: base.segment, customer: 'all', q: '' };
-    els.customer.value = 'all';
+    state = { segment: base.segment, product: 'all', q: '' };
     els.search.value = '';
     setChips(base.segment);
+    buildProducts();
     render();
   });
 
   buildChips();
-  buildCustomers();
+  buildProducts();
   render();
 })();

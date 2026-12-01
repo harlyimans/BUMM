@@ -128,6 +128,7 @@ $(function () {
       nav_about_management: 'Management',
       mgmt_eyebrow: 'Our Management',
       nav_about_facility: 'Facility',
+      nav_prod_catalog: 'Catalog',
       nav_prod_automotive: 'Automotive',
       nav_prod_agriculture: 'Agriculture',
       nav_prod_heavy: 'Heavy Duty',
