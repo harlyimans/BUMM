@@ -134,45 +134,33 @@
   <!-- ============ HISTORY TIMELINE ============ -->
   <section class="bumm-history" aria-label="Company history timeline">
     <div class="container">
-      <div class="bumm-history-panel">
-        <button type="button" class="bumm-history-nav bumm-history-prev" aria-label="Previous"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
-        <div class="bumm-history-viewport" tabindex="0">
-          <ul class="bumm-history-track" role="list">
-          <li class="bumm-history-card" role="listitem">
-            <div class="bumm-history-body">
-              <h2 class="bumm-history-year">1983</h2>
-              <span class="bumm-history-dot" aria-hidden="true"></span>
-              <p>PT Bina Usaha Mandiri was established to support Indonesia’s growing industrial and manufacturing needs.</p>
-            </div>
-            <img src="../../assets/img/history/1983.webp" alt="" width="400" height="300" loading="lazy">
+      <div class="bumm-tl">
+        <ol class="bumm-tl-list">
+          <li class="bumm-tl-item" style="--i:0">
+            <h3 class="bumm-tl-year" data-year="1983" aria-label="1983">1983</h3>
+            <span class="bumm-tl-bar" aria-hidden="true"></span>
+            <span class="bumm-tl-node" aria-hidden="true"></span>
+            <p>PT Bina Usaha Mandiri was established to support Indonesia’s growing industrial and manufacturing needs.</p>
           </li>
-          <li class="bumm-history-card" role="listitem">
-            <div class="bumm-history-body">
-              <h2 class="bumm-history-year">1993</h2>
-              <span class="bumm-history-dot" aria-hidden="true"></span>
-              <p>The company changed its name to PT Bina Usaha Mandiri Mizusawa (BUMM).</p>
-            </div>
-            <img src="../../assets/img/history/1993.webp" alt="" width="400" height="300" loading="lazy">
+          <li class="bumm-tl-item" style="--i:1">
+            <h3 class="bumm-tl-year" data-year="1993" aria-label="1993">1993</h3>
+            <span class="bumm-tl-bar" aria-hidden="true"></span>
+            <span class="bumm-tl-node" aria-hidden="true"></span>
+            <p>The company changed its name to PT Bina Usaha Mandiri Mizusawa (BUMM).</p>
           </li>
-          <li class="bumm-history-card" role="listitem">
-            <div class="bumm-history-body">
-              <h2 class="bumm-history-year">2006</h2>
-              <span class="bumm-history-dot" aria-hidden="true"></span>
-              <p>Ownership was transferred to PT Kencana Untian Prima.</p>
-            </div>
-            <img src="../../assets/img/history/2006.webp" alt="" width="400" height="300" loading="lazy">
+          <li class="bumm-tl-item" style="--i:2">
+            <h3 class="bumm-tl-year" data-year="2006" aria-label="2006">2006</h3>
+            <span class="bumm-tl-bar" aria-hidden="true"></span>
+            <span class="bumm-tl-node" aria-hidden="true"></span>
+            <p>Ownership was transferred to PT Kencana Untian Prima.</p>
           </li>
-          <li class="bumm-history-card" role="listitem">
-            <div class="bumm-history-body">
-              <h2 class="bumm-history-year">2011</h2>
-              <span class="bumm-history-dot" aria-hidden="true"></span>
-              <p>BUMM became part of PT Bakrie Autoparts, strengthening its position within the automotive and manufacturing industry.</p>
-            </div>
-            <img src="../../assets/img/history/2011.webp" alt="" width="400" height="300" loading="lazy">
+          <li class="bumm-tl-item" style="--i:3">
+            <h3 class="bumm-tl-year" data-year="2011" aria-label="2011">2011</h3>
+            <span class="bumm-tl-bar" aria-hidden="true"></span>
+            <span class="bumm-tl-node" aria-hidden="true"></span>
+            <p>BUMM became part of PT Bakrie Autoparts, strengthening its position within the automotive and manufacturing industry.</p>
           </li>
-          </ul>
-        </div>
-        <button type="button" class="bumm-history-nav bumm-history-next" aria-label="Next"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        </ol>
       </div>
     </div>
   </section>
@@ -238,24 +226,5 @@
   <script defer src="../../assets/jquery-4.0.0.min.js"></script>
   <script defer src="../../assets/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
   <script defer src="../../assets/js/custom.js"></script>
-
-
-  <script>
-  (function () {
-    var vp = document.querySelector('.bumm-history-viewport');
-    if (!vp) return;
-    var prev = document.querySelector('.bumm-history-prev'), next = document.querySelector('.bumm-history-next');
-    function step() { var c = vp.querySelector('.bumm-history-card'); return c ? c.getBoundingClientRect().width + 24 : 300; }
-    function sync() {
-      prev.disabled = vp.scrollLeft <= 2;
-      next.disabled = vp.scrollLeft + vp.clientWidth >= vp.scrollWidth - 2;
-    }
-    prev.addEventListener('click', function () { vp.scrollBy({ left: -step(), behavior: 'smooth' }); });
-    next.addEventListener('click', function () { vp.scrollBy({ left: step(), behavior: 'smooth' }); });
-    vp.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync);
-    sync();
-  })();
-  </script>
 </body>
 </html>

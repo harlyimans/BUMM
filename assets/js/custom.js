@@ -611,3 +611,42 @@ $(function () {
   window.addEventListener('load', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
+
+// ----------------------------------------------------------------------
+// History timeline: efek masuk bertahap + count-up tahun. Satu
+// IntersectionObserver; tanpa JS / reduce motion konten tetap tampil.
+// ----------------------------------------------------------------------
+(function () {
+  var tl = document.querySelector('.bumm-tl');
+  if (!tl) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+
+  var years = tl.querySelectorAll('.bumm-tl-year');
+  tl.classList.add('is-armed');
+
+  function countUp(el, i) {
+    var to = parseInt(el.getAttribute('data-year'), 10);
+    if (!to) return;
+    var from = to - 40, dur = 1100, delay = i * 220, t0 = null;
+    el.textContent = from;
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(Math.max((ts - t0 - delay) / dur, 0), 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(frame); else el.textContent = to;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      tl.classList.add('is-in');
+      years.forEach(countUp);
+      io.disconnect();
+    });
+  }, { threshold: 0.25 });
+  io.observe(tl);
+})();

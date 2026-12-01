@@ -5494,60 +5494,81 @@ a.bumm-mail:focus-visible { color: var(--bumm-accent); text-decoration: underlin
 
 
 /* ==========================================================================
-   About > History: timeline carousel (kartu tahun + foto grayscale)
+   History: timeline 4 kolom (tahun merah, garis, titik) + efek scroll
+   Murni CSS + 1 IntersectionObserver kecil. Tanpa JS konten tetap tampil.
    ========================================================================== */
 .bumm-history { padding: 3.5rem 0 4.5rem; background: var(--bumm-bg, #fff); }
-.bumm-history-panel {
-  position: relative; display: flex; align-items: center; gap: .75rem;
-  padding: 2.5rem 1rem; border-radius: 28px; background: #f4f4f4;
-}
-.bumm-history-viewport {
-  flex: 1 1 auto; min-width: 0; overflow-x: auto; scroll-snap-type: x mandatory;
-  scrollbar-width: none; -ms-overflow-style: none; padding: .5rem .25rem;
-}
-.bumm-history-viewport::-webkit-scrollbar { display: none; }
-.bumm-history-track { display: flex; flex-wrap: nowrap; gap: 24px; margin: 0; padding: 0; list-style: none; }
-.bumm-history-card {
-  position: relative; flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start;
-  display: flex; min-height: 190px; overflow: hidden; border-radius: 6px; background: #fff;
-  box-shadow: 0 6px 18px rgba(28,18,19,.08);
-}
-.bumm-history-body { position: relative; z-index: 2; flex: 0 0 58%; padding: 1.1rem 1rem 1.1rem 1.25rem; }
-.bumm-history-year {
-  margin: 0 0 .6rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-  line-height: 1; color: var(--bumm-red-strong, #6b1e17);
-}
-.bumm-history-dot {
-  position: relative; display: block; height: 14px; margin-bottom: .7rem;
-}
-.bumm-history-dot::before { /* garis */
-  content: ""; position: absolute; left: 0; right: -200%; top: 50%; height: 2px; background: #dcdcdc; transform: translateY(-50%);
-}
-.bumm-history-dot::after { /* titik */
-  content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%;
-  background: var(--bumm-red-strong, #6b1e17); box-shadow: 0 0 0 3px #fff inset, 0 0 0 1px var(--bumm-red-strong, #6b1e17);
-}
-.bumm-history-body p { margin: 0; font-size: .74rem; line-height: 1.5; color: #222; }
-.bumm-history-card img {
-  position: absolute; top: 0; right: 0; bottom: 0; width: 62%; height: 100%; object-fit: cover; filter: grayscale(1);
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 45%); mask-image: linear-gradient(to right, transparent 0, #000 45%);
-}
-.bumm-history-nav {
-  flex: 0 0 auto; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%;
-  background: var(--bumm-red-strong, #6b1e17); color: #fff; font-size: .7rem; cursor: pointer; transition: opacity .2s ease, transform .2s ease;
-}
-.bumm-history-nav:hover:not(:disabled) { transform: scale(1.12); }
-.bumm-history-nav:disabled { opacity: .3; cursor: default; }
-@media (max-width: 991.98px) { .bumm-history-card { flex-basis: calc((100% - 24px) / 2); } }
-@media (max-width: 575.98px) { .bumm-history-card { flex-basis: 100%; } .bumm-history-panel { padding: 1.5rem .5rem; } }
-[data-bumm-theme="dark"] .bumm-history-panel { background: #2a2627; }
-[data-bumm-theme="dark"] .bumm-history-card { background: #1f1c1d; }
-[data-bumm-theme="dark"] .bumm-history-body p { color: #e6e1e1; }
-[data-bumm-theme="dark"] .bumm-history-year { color: #e07b72; }
-[data-bumm-theme="dark"] .bumm-history-dot::before { background: #4a4546; }
-[data-bumm-theme="dark"] .bumm-history-dot::after { box-shadow: 0 0 0 3px #1f1c1d inset, 0 0 0 1px #e07b72; background: #e07b72; }
-[data-bumm-theme="dark"] .bumm-history-card img { opacity: .75; }
-
-/* History di beranda: judul section + latar putih di light mode */
 .bumm-history-heading { text-align: center; margin-bottom: 2rem; }
 [data-bumm-theme="light"] .bumm-history { background: #fff; }
+
+.bumm-tl {
+  --tl-red: var(--bumm-red-strong, #6b1e17);
+  --tl-line: #cfcfcf;
+  --tl-text: #222;
+  --tl-gap: clamp(1.5rem, 3vw, 2.75rem);
+  position: relative; padding: clamp(2rem, 4vw, 3.25rem) clamp(1rem, 3vw, 2.5rem);
+  background: linear-gradient(180deg, #fbfbfb 0%, #f6f6f6 100%);
+  border-radius: 6px; overflow: hidden;
+}
+.bumm-tl-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--tl-gap); margin: 0; padding: 0; list-style: none; }
+.bumm-tl-item { position: relative; padding-top: .25rem; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.bumm-tl-year {
+  margin: 0; font-family: var(--font-display); font-weight: 800; letter-spacing: -.01em;
+  font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1; color: var(--tl-red);
+  font-variant-numeric: tabular-nums; transition: color .3s ease;
+}
+.bumm-tl-bar { display: block; width: 44px; height: 3px; margin: .9rem 0 1.35rem; background: var(--tl-red); border-radius: 2px; transform-origin: left; transition: width .35s ease; }
+.bumm-tl-node { position: relative; display: block; height: 14px; margin-bottom: 1.1rem; }
+.bumm-tl-node::before { /* garis penghubung ke kolom berikutnya */
+  content: ""; position: absolute; left: 7px; right: calc(-1 * var(--tl-gap)); top: 50%; height: 1px; background: var(--tl-line);
+  transform-origin: left; transform: translateY(-50%);
+}
+.bumm-tl-item:last-child .bumm-tl-node::before { right: -100vw; }
+.bumm-tl-node::after { /* titik */
+  content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--tl-red);
+  box-shadow: 0 0 0 0 rgba(107,30,23,.35); transition: transform .3s ease;
+}
+.bumm-tl-item p { margin: 0; max-width: 24ch; font-size: clamp(.88rem, 1.05vw, 1rem); line-height: 1.55; color: var(--tl-text); }
+
+/* hover */
+@media (hover: hover) {
+  .bumm-tl-item:hover { transform: translateY(-4px); }
+  .bumm-tl-item:hover .bumm-tl-bar { width: 84px; }
+  .bumm-tl-item:hover .bumm-tl-node::after { transform: scale(1.35); animation: bumm-tl-pulse 1.4s ease-out infinite; }
+}
+
+/* efek masuk — hanya aktif setelah JS menandai .is-armed */
+.bumm-tl.is-armed .bumm-tl-year,
+.bumm-tl.is-armed .bumm-tl-item p { opacity: 0; transform: translateY(18px); }
+.bumm-tl.is-armed .bumm-tl-bar { transform: scaleX(0); }
+.bumm-tl.is-armed .bumm-tl-node::before { transform: translateY(-50%) scaleX(0); }
+.bumm-tl.is-armed .bumm-tl-node::after { transform: scale(0); }
+
+.bumm-tl.is-in .bumm-tl-year { opacity: 1; transform: none; transition: opacity .6s ease calc(var(--i) * .22s), transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--i) * .22s), color .3s ease; }
+.bumm-tl.is-in .bumm-tl-bar  { transform: none; transition: transform .5s ease calc(var(--i) * .22s + .25s), width .35s ease; }
+.bumm-tl.is-in .bumm-tl-node::before { transform: translateY(-50%); transition: transform .7s ease calc(var(--i) * .22s + .4s); }
+.bumm-tl.is-in .bumm-tl-node::after  { transform: none; transition: transform .5s cubic-bezier(.34,1.56,.64,1) calc(var(--i) * .22s + .4s); animation: bumm-tl-pulse 1.6s ease-out calc(var(--i) * .22s + .7s) 1; }
+.bumm-tl.is-in .bumm-tl-item p { opacity: 1; transform: none; transition: opacity .6s ease calc(var(--i) * .22s + .55s), transform .6s ease calc(var(--i) * .22s + .55s); }
+@keyframes bumm-tl-pulse { 0% { box-shadow: 0 0 0 0 rgba(107,30,23,.4); } 100% { box-shadow: 0 0 0 14px rgba(107,30,23,0); } }
+
+/* mobile: vertikal, garis di kiri */
+@media (max-width: 767.98px) {
+  .bumm-tl-list { grid-template-columns: 1fr; gap: 0; padding-left: 1.75rem; position: relative; }
+  .bumm-tl-list::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: var(--tl-line); }
+  .bumm-tl-item { padding: 0 0 2rem; }
+  .bumm-tl-item:last-child { padding-bottom: 0; }
+  .bumm-tl-node { position: absolute; left: -1.75rem; top: .75rem; height: 14px; margin: 0; }
+  .bumm-tl-node::before, .bumm-tl-item:last-child .bumm-tl-node::before { display: none; }
+  .bumm-tl-bar { margin: .6rem 0 .8rem; }
+  .bumm-tl-item p { max-width: none; }
+}
+
+/* dark mode */
+[data-bumm-theme="dark"] .bumm-tl { --tl-red: #e07b72; --tl-line: #4a4546; --tl-text: #e6e1e1; background: linear-gradient(180deg, #2a2627, #231f20); }
+[data-bumm-theme="dark"] .bumm-tl-node::after { box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bumm-tl.is-armed .bumm-tl-year, .bumm-tl.is-armed .bumm-tl-item p { opacity: 1; transform: none; }
+  .bumm-tl.is-armed .bumm-tl-bar, .bumm-tl.is-armed .bumm-tl-node::before, .bumm-tl.is-armed .bumm-tl-node::after { transform: none; }
+  .bumm-tl.is-armed .bumm-tl-node::before { transform: translateY(-50%); }
+}
