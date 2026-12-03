@@ -124,7 +124,6 @@ $(function () {
       nav_news: 'News',
       nav_about_profile: 'Company Profile',
       nav_about_vision: 'Vision & Mission',
-      nav_about_value: 'Corporate Value',
       nav_about_management: 'Management',
       mgmt_eyebrow: 'Our Management',
       nav_about_facility: 'Facility',
