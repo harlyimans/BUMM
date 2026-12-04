@@ -5203,7 +5203,7 @@ a.bumm-group-card:focus-visible .bumm-group-visit-arrow { transform: translateX(
   content: "";
   position: absolute; top: 0; bottom: 0; left: 0;
   width: calc(var(--segrow-photo) + .55rem);
-  background: var(--bumm-accent);
+  background: #ca140a;
   clip-path: polygon(0 0, 100% 0, calc(100% - var(--segrow-slant)) 100%, 0 100%);
 }
 
@@ -5237,7 +5237,7 @@ a.bumm-group-card:focus-visible .bumm-group-visit-arrow { transform: translateX(
   .bumm-segrow { grid-template-columns: 1fr; --segrow-slant: 0rem; }
   .bumm-segrow-photo { aspect-ratio: 16 / 9; clip-path: none; }
   .bumm-segrow::before { display: none; }
-  .bumm-segrow-body { padding: 1.2rem 1.25rem 1.4rem; border-top: 4px solid var(--bumm-accent); }
+  .bumm-segrow-body { padding: 1.2rem 1.25rem 1.4rem; border-top: 4px solid #ca140a; }
 }
 
 
@@ -5581,4 +5581,56 @@ a.bumm-group-card:focus-visible .bumm-group-visit-arrow { transform: translateX(
   .bumm-tl.is-armed .bumm-tl-year, .bumm-tl.is-armed .bumm-tl-item p { opacity: 1; transform: none; }
   .bumm-tl.is-armed .bumm-tl-bar, .bumm-tl.is-armed .bumm-tl-node::before, .bumm-tl.is-armed .bumm-tl-node::after { transform: none; }
   .bumm-tl.is-armed .bumm-tl-node::before { transform: translateY(-50%); }
+}
+
+/* ==========================================================================
+   Judul: kata aksen memakai gradasi merah (linear 180deg, #731919 -> #e52b2b)
+   seperti desain di Canva ("THE VALUES WE UPHOLD"). Berlaku untuk semua
+   judul di beranda dan halaman dalam. Fallback: merah solid #951210.
+   ========================================================================== */
+:root { --bumm-title-grad: linear-gradient(180deg, #731919 0%, #e52b2b 100%); }
+[data-bumm-theme="dark"] { --bumm-title-grad: linear-gradient(180deg, #c23a3a 0%, #ff6b6b 100%); }
+
+.bumm-heading-accent,
+.bumm-title-accent,
+.bumm-group-title-accent,
+.bumm-values-heading-accent,
+.bumm-cap-accent,
+.bumm-contact-heading-accent,
+#main h2.bumm-title :is(.bumm-title-accent, .bumm-group-title-accent, .bumm-values-heading-accent,
+                        .bumm-heading-accent, .bumm-cap-accent, .bumm-contact-heading-accent) {
+  color: #951210;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .bumm-heading-accent,
+  .bumm-title-accent,
+  .bumm-group-title-accent,
+  .bumm-values-heading-accent,
+  .bumm-cap-accent,
+  .bumm-contact-heading-accent,
+  #main h2.bumm-title :is(.bumm-title-accent, .bumm-group-title-accent, .bumm-values-heading-accent,
+                          .bumm-heading-accent, .bumm-cap-accent, .bumm-contact-heading-accent) {
+    background-image: var(--bumm-title-grad);
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+  }
+}
+
+/* Segment Product: garis miring #ca140a, judul segmen gradasi merah */
+.bumm-segrow::before { background: #ca140a; }
+.bumm-segrow-title { color: #951210; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .bumm-segrow-title {
+    background-image: var(--bumm-title-grad);
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 }
